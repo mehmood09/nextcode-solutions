@@ -107,7 +107,7 @@ const techIconMap = {
 };
 
 function getTechIcon(tech: string): React.ElementType { 
-  return techIconMap[tech.toLowerCase()] ?? FiCode;
+  return techIconMap[tech.toLowerCase() as keyof typeof techIconMap] ?? FiCode;
 }
 
 export default function Page() {
