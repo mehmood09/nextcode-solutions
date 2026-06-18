@@ -300,7 +300,7 @@ export default function DoctorSystemCaseStudy() {
               <div
                 key={title}
                 className={styles.featureCardWrap}
-                style={{ "--fd": `${i * 0.35}s` }}
+                style={{ "--fd": `${i * 0.35}s` } as React.CSSProperties}
               >
                 <div className={styles.featureCard}>
                   <div className={styles.featureCardTop}>
