@@ -21,7 +21,8 @@ import {
   MdLightbulb,
   MdLayersClear,
 } from "react-icons/md";
-import { SiDjango, SiMicrosoftsqlserver, SiNextdotjs, SiPython } from "react-icons/si";
+import { SiDjango, SiNextdotjs, SiPython } from "react-icons/si";
+import { MdStorage } from "react-icons/md";
 import styles from "./About.module.css";
 
 /* ── Hero stats ── */
