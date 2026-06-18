@@ -1,3 +1,30 @@
+node_modules
+.next
+.env
+.env.local
+.vercel
+
+
+# dependencies
+node_modules
+
+# nextjs
+.next
+out
+
+# env
+.env
+.env.local
+.env.development.local
+.env.production.local
+
+# vercel
+.vercel
+
+# misc
+.DS_Store
+
+
 # Logs
 logs
 *.log
