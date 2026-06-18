@@ -106,7 +106,7 @@ const techIconMap = {
   "ai logic": FiCpu,
 };
 
-function getTechIcon(tech) {
+function getTechIcon(tech: string): React.ElementType { 
   return techIconMap[tech.toLowerCase()] ?? FiCode;
 }
 
