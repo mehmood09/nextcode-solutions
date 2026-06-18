@@ -1,0 +1,397 @@
+/* ============================================================
+   Hero Section — 8/4 grid · Split card · Animated rainbow border
+   ============================================================ */
+
+/* ── Animated border via @property ── */
+@property --ba {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes spin {
+  to { --ba: 360deg; }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1;  transform: scale(1);   }
+  50%       { opacity: 0.45; transform: scale(1.5); }
+}
+
+@keyframes cardFloat {
+  0%, 100% { transform: translateY(0px);   }
+  50%       { transform: translateY(-8px);  }
+}
+
+/* ── Section ── */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  background: linear-gradient(135deg, #e6f7f5 0%, #d0f0eb 55%, #e8f4fd 100%);
+  padding: 0 1.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  top: -120px; right: -120px;
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(13,148,136,0.13) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  bottom: -90px; left: -90px;
+  width: 380px; height: 380px;
+  background: radial-gradient(circle, rgba(56,189,248,0.11) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* ── 8/4 grid ── */
+.inner {
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr;   /* 8 : 4 */
+  gap: 3rem;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+/* ══════════════════════════════
+   LEFT — 8 cols
+══════════════════════════════ */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1.5px solid #0d9488;
+  border-radius: 999px;
+  padding: 0.35rem 0.95rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  color: #0f766e;
+  text-transform: uppercase;
+  background: rgba(255,255,255,0.6);
+  backdrop-filter: blur(4px);
+  margin-bottom: 1.4rem;
+}
+
+.badgeDot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: #0d9488;
+  animation: pulse 1.8s ease-in-out infinite;
+}
+
+.headline {
+  font-size: clamp(2.2rem, 3.8vw, 3.4rem);
+  font-weight: 900;
+  line-height: 1.12;
+  color: #0d1f1d;
+  margin: 0;
+}
+
+.accentLine {
+  color: #0d9488;
+  display: block;
+}
+
+.body {
+  font-size: 1rem;
+  color: #456866;
+  line-height: 1.72;
+  margin: 1.2rem 0 0;
+  max-width: 520px;
+}
+
+.companyTag {
+  margin-top: 0.75rem;
+  font-size: 0.88rem;
+  color: #2d6a63;
+}
+
+.companyName {
+  font-weight: 700;
+  color: #0d1f1d;
+}
+
+/* CTAs */
+.ctaRow {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1.8rem;
+  flex-wrap: wrap;
+}
+
+.btnPrimary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.78rem 1.55rem;
+  background: #0d9488;
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.9rem;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+}
+
+.btnPrimary:hover {
+  background: #0f766e;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(13,148,136,0.35);
+}
+
+.btnGhost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.78rem 1.55rem;
+  background: rgba(255,255,255,0.65);
+  color: #0d1f1d;
+  font-weight: 600;
+  font-size: 0.9rem;
+  border-radius: 10px;
+  border: 1.5px solid #a7d8d3;
+  cursor: pointer;
+  text-decoration: none;
+  transition: border-color 0.2s, background 0.2s, transform 0.15s;
+}
+
+.btnGhost:hover {
+  border-color: #0d9488;
+  background: rgba(255,255,255,0.9);
+  transform: translateY(-3px);
+}
+
+/* Stats */
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+  margin-top: 2.2rem;
+}
+
+.statCard {
+  background: rgba(255,255,255,0.62);
+  border: 1.5px solid rgba(13,148,136,0.2);
+  border-radius: 12px;
+  padding: 0.8rem 0.5rem;
+  text-align: center;
+  backdrop-filter: blur(4px);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.statCard:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 18px rgba(13,148,136,0.15);
+}
+
+.statNum {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: #0d9488;
+  line-height: 1;
+}
+
+.statLabel {
+  font-size: 0.68rem;
+  color: #5a8a84;
+  margin-top: 0.28rem;
+  font-weight: 500;
+}
+
+/* ══════════════════════════════
+   RIGHT — 4 cols · Glow card
+══════════════════════════════ */
+
+.cardWrap {
+  position: relative;
+  /* floating animation */
+  animation: cardFloat 5s ease-in-out infinite;
+}
+
+/* rainbow border wrapper */
+.glowBorder {
+  border-radius: 22px;
+  padding: 3px;                          /* border thickness */
+  background: conic-gradient(
+    from var(--ba),
+    #0d9488,
+    #38bdf8,
+    #818cf8,
+    #f59e0b,
+    #10b981,
+    #ec4899,
+    #0d9488
+  );
+  animation: spin 4s linear infinite;
+  box-shadow:
+    0 0 24px rgba(13,148,136,0.3),
+    0 0 48px rgba(56,189,248,0.15);
+  transition: box-shadow 0.3s;
+}
+
+.glowBorder:hover {
+  box-shadow:
+    0 0 36px rgba(13,148,136,0.5),
+    0 0 72px rgba(56,189,248,0.25);
+}
+
+/* Card inner */
+.card {
+  background: #f8fffe;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+/* ── TOP section of card ── */
+.cardTop {
+  background: #ffffff;
+  padding: 1.5rem 1.4rem 1.2rem;
+}
+
+.cardSectionBadge {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: #0f766e;
+  margin-bottom: 1.1rem;
+}
+
+.cardDot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: #0d9488;
+  animation: pulse 1.8s ease-in-out infinite;
+}
+
+.checkList {
+  list-style: none;
+  margin: 0; padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.72rem;
+}
+
+.checkItem {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.88rem;
+  color: #1a3836;
+  font-weight: 500;
+}
+
+.checkIcon {
+  flex-shrink: 0;
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  background: #0d9488;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.6rem;
+  font-weight: 800;
+}
+
+/* ── DIVIDER ── */
+.cardDivider {
+  border: none;
+  border-top: 1.5px solid #c9ece8;
+  margin: 0;
+}
+
+/* ── BOTTOM section of card ── */
+.cardBottom {
+  background: linear-gradient(135deg, #f0fdfb 0%, #e6f7f5 100%);
+  padding: 1.2rem 1.4rem 1.4rem;
+}
+
+.enrollBadge {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: #0f766e;
+  margin-bottom: 1rem;
+}
+
+.enrollDot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: #10b981;
+  animation: pulse 2s ease-in-out infinite;
+  animation-delay: 0.4s;
+}
+
+.pillRow {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.38rem 0.9rem;
+  border: 1.5px solid #a7d8d3;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #0f766e;
+  background: rgba(255,255,255,0.75);
+  backdrop-filter: blur(3px);
+  width: fit-content;
+}
+
+.pillIcon {
+  font-size: 0.8rem;
+}
+
+/* ══════════════════════════════
+   RESPONSIVE
+══════════════════════════════ */
+
+@media (max-width: 900px) {
+  .inner {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    padding: 4rem 0;
+  }
+  .statsGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .cardWrap {
+    animation: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .headline { font-size: 1.9rem; }
+  .statsGrid { grid-template-columns: repeat(2, 1fr); }
+}

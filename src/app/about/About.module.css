@@ -1,0 +1,483 @@
+/* ============================================================
+   about.module.css — Mehmood Qadir | About Page
+   Theme: light mint/teal matching the portfolio site
+   Palette: #f0faf6 bg · #0f6e56 teal · #1a2e26 dark · #ffffff white
+   ============================================================ */
+
+/* ── Reset helpers ── */
+/* * { box-sizing: border-box; } */
+
+/* ════════════════════════════════════════════
+   PAGE SHELL
+════════════════════════════════════════════ */
+.page {
+  min-height: 100vh;
+  background: #f0faf6;
+  font-family: 'Inter', sans-serif;
+  color: #1a2e26;
+}
+
+/* ════════════════════════════════════════════
+   HERO
+════════════════════════════════════════════ */
+.hero {
+  background: linear-gradient(160deg, #e4f7f0 0%, #f0faf6 60%);
+  border-bottom: 1px solid #d4ede3;
+  padding: 5rem 2rem 4rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* subtle radial glow behind title */
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -60px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 600px;
+  height: 300px;
+  background: radial-gradient(ellipse, rgba(29,158,117,0.15) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.heroBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #e1f5ee;
+  border: 1px solid #9fe1cb;
+  color: #0f6e56;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  padding: 5px 14px;
+  border-radius: 999px;
+  margin-bottom: 1.5rem;
+}
+
+.heroTitle {
+  font-size: clamp(36px, 5vw, 60px);
+  font-weight: 800;
+  color: #1a2e26;
+  line-height: 1.1;
+  margin-bottom: 1rem;
+}
+
+.heroAccent {
+  color: #0f6e56;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 3px;
+}
+
+.heroSubtitle {
+  font-size: 16px;
+  color: #5f5e5a;
+  max-width: 640px;
+  margin: 0 auto 2.5rem;
+  line-height: 1.75;
+}
+
+/* ── Hero stat strip ── */
+.heroStats {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.heroPill {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: #ffffff;
+  border: 1px solid #d4ede3;
+  border-radius: 999px;
+  padding: 7px 16px;
+  font-size: 13px;
+  box-shadow: 0 1px 6px rgba(15,110,86,0.07);
+}
+
+.heroPillIcon { color: #0f6e56; display: flex; align-items: center; }
+.heroPillVal  { font-weight: 800; color: #1a2e26; }
+.heroPillLabel{ color: #888780; }
+
+/* ════════════════════════════════════════════
+   SECTION WRAPPER
+════════════════════════════════════════════ */
+.section {
+  padding: 4rem 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.sectionNarrow {
+  padding: 4rem 2rem;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.sectionLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #0f6e56;
+  background: #e1f5ee;
+  border: 1px solid #9fe1cb;
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 0.75rem;
+}
+
+.sectionTitle {
+  font-size: clamp(22px, 3vw, 32px);
+  font-weight: 800;
+  color: #1a2e26;
+  margin-bottom: 0.5rem;
+}
+
+.sectionTitleCenter {
+  composes: sectionTitle;
+  text-align: center;
+}
+
+/* ════════════════════════════════════════════
+   SHARED CARD — ANIMATED MULTICOLOR BORDER
+   conic-gradient rotates on :hover via ::before
+   ::after is the white inner mask
+════════════════════════════════════════════ */
+@keyframes rotateBorder {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.card {
+  position: relative;
+  background: #ffffff;
+  border-radius: 20px;
+  border: 1.5px solid #d4ede3;
+  box-shadow: 0 2px 14px rgba(15,110,86,0.05);
+  transition: box-shadow 0.3s ease, transform 0.3s ease, border-color 0.3s;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 22px;
+  background: conic-gradient(
+    from 0deg,
+    #00c896, #3b82f6, #a855f7,
+    #f59e0b, #ef4444, #10b981, #00c896
+  );
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.card::after {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  background: #ffffff;
+  border-radius: 18px;
+  z-index: -1;
+}
+
+.card:hover {
+  border-color: transparent;
+  box-shadow: 0 10px 44px rgba(15,110,86,0.16);
+  transform: translateY(-5px);
+}
+
+.card:hover::before {
+  opacity: 1;
+  animation: rotateBorder 2.5s linear infinite;
+}
+
+/* ════════════════════════════════════════════
+   BIO CARD
+════════════════════════════════════════════ */
+.bioCard {
+  composes: card;
+  padding: 2.5rem 3rem;
+}
+
+.bioName {
+  font-size: 28px;
+  font-weight: 800;
+  color: #0f6e56;
+  margin-bottom: 0.5rem;
+}
+
+.bioRole {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 2rem;
+}
+
+.bioChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 4px 11px;
+  border-radius: 999px;
+  border: 1px solid;
+}
+
+.bioChip_teal   { background: #e1f5ee; color: #065f46; border-color: #9fe1cb; }
+.bioChip_blue   { background: #dbeafe; color: #1e40af; border-color: #93c5fd; }
+.bioChip_purple { background: #ede9fe; color: #6d28d9; border-color: #c4b5fd; }
+
+.bioParagraph {
+  font-size: 15px;
+  color: #3d3d35;
+  line-height: 1.85;
+  text-align: justify;
+  margin-bottom: 1.25rem;
+}
+
+.bioParagraph:last-child { margin-bottom: 0; }
+
+/* ════════════════════════════════════════════
+   HIGHLIGHTS GRID
+════════════════════════════════════════════ */
+.highlightsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 2rem;
+}
+
+.highlightItem {
+  composes: card;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+}
+
+.highlightIcon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: #e1f5ee;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #0f6e56;
+  flex-shrink: 0;
+}
+
+.highlightText {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #1a2e26;
+}
+
+/* ════════════════════════════════════════════
+   EXPERTISE GRID
+════════════════════════════════════════════ */
+.expertiseGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  margin-top: 2rem;
+}
+
+.expertiseCard {
+  composes: card;
+  padding: 1.75rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.expertiseIconWrap {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.1rem;
+  font-size: 24px;
+  flex-shrink: 0;
+}
+
+.icon_blue   { background: #dbeafe; color: #2563eb; }
+.icon_green  { background: #d1fae5; color: #059669; }
+.icon_purple { background: #ede9fe; color: #7c3aed; }
+.icon_amber  { background: #fef3c7; color: #d97706; }
+.icon_rose   { background: #ffe4e6; color: #e11d48; }
+.icon_teal   { background: #ccfbf1; color: #0d9488; }
+
+.expertiseTitle {
+  font-size: 15px;
+  font-weight: 700;
+  color: #1a2e26;
+  margin-bottom: 8px;
+}
+
+.expertiseDesc {
+  font-size: 13px;
+  color: #5f5e5a;
+  line-height: 1.6;
+  flex: 1;
+  margin-bottom: 1rem;
+}
+
+/* Content chips inside expertise cards */
+.chipRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.miniChip {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #f0faf6;
+  border: 1px solid #9fe1cb;
+  color: #0f6e56;
+  transition: background 0.2s, color 0.2s;
+}
+
+.expertiseCard:hover .miniChip {
+  background: #0f6e56;
+  color: #ffffff;
+  border-color: #0f6e56;
+}
+
+/* ════════════════════════════════════════════
+   CTA SECTION
+════════════════════════════════════════════ */
+.ctaSection {
+  border-top: 1px solid #d4ede3;
+  background: linear-gradient(160deg, #e4f7f0 0%, #f0faf6 100%);
+  padding: 5rem 2rem;
+  text-align: center;
+}
+
+.ctaTitle {
+  font-size: clamp(24px, 3.5vw, 40px);
+  font-weight: 800;
+  color: #1a2e26;
+  margin-bottom: 1rem;
+  max-width: 680px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.ctaAccent { color: #0f6e56; }
+
+.ctaSubtitle {
+  font-size: 15px;
+  color: #5f5e5a;
+  max-width: 560px;
+  margin: 0 auto 2.5rem;
+  line-height: 1.75;
+}
+
+.ctaButtons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.btnPrimary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 28px;
+  background: #0f6e56;
+  color: #ffffff;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+}
+
+.btnPrimary:hover {
+  background: #085041;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(15,110,86,0.28);
+}
+
+.btnSecondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 28px;
+  background: #ffffff;
+  color: #0f6e56;
+  border: 1.5px solid #9fe1cb;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.2s, border-color 0.2s, transform 0.15s;
+}
+
+.btnSecondary:hover {
+  background: #e1f5ee;
+  border-color: #0f6e56;
+  transform: translateY(-2px);
+}
+
+/* ════════════════════════════════════════════
+   DIVIDER
+════════════════════════════════════════════ */
+.divider {
+  height: 1px;
+  background: #d4ede3;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* ════════════════════════════════════════════
+   CENTER HELPERS
+════════════════════════════════════════════ */
+.centerLabel {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 0.75rem;
+}
+
+/* ════════════════════════════════════════════
+   RESPONSIVE
+════════════════════════════════════════════ */
+@media (max-width: 1024px) {
+  .expertiseGrid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 640px) {
+  .expertiseGrid     { grid-template-columns: 1fr; }
+  .highlightsGrid    { grid-template-columns: 1fr; }
+  .bioCard           { padding: 1.75rem; }
+  .hero              { padding: 3.5rem 1.25rem 3rem; }
+  .section           { padding: 3rem 1.25rem; }
+  .sectionNarrow     { padding: 3rem 1.25rem; }
+  .ctaSection        { padding: 3.5rem 1.25rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card:hover::before { animation: none; }
+  .card:hover { transform: none; }
+  .btnPrimary:hover, .btnSecondary:hover { transform: none; }
+}

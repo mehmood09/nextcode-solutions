@@ -1,0 +1,576 @@
+/* ============================================================
+   training.module.css — Training Programs Page
+   Theme: light mint/teal — matches portfolio site
+   ============================================================ */
+
+/* * { box-sizing: border-box; } */
+
+/* ════════════════════════════════════════════
+   PAGE
+════════════════════════════════════════════ */
+.page {
+  min-height: 100vh;
+  background: #f0faf6;
+  font-family: 'Inter', sans-serif;
+  color: #1a2e26;
+  padding-bottom: 5rem;
+}
+
+/* ════════════════════════════════════════════
+   HERO
+════════════════════════════════════════════ */
+.hero {
+  background: linear-gradient(160deg, #e4f7f0 0%, #f0faf6 65%);
+  border-bottom: 1px solid #d4ede3;
+  padding: 5rem 2rem 4rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -80px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 700px;
+  height: 340px;
+  background: radial-gradient(ellipse, rgba(29,158,117,0.13) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.heroBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: #e1f5ee;
+  border: 1px solid #9fe1cb;
+  color: #0f6e56;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  padding: 5px 15px;
+  border-radius: 999px;
+  margin-bottom: 1.5rem;
+}
+
+.heroTitle {
+  font-size: clamp(32px, 5vw, 58px);
+  font-weight: 800;
+  color: #1a2e26;
+  line-height: 1.12;
+  margin-bottom: 1rem;
+}
+
+.heroAccent {
+  color: #0f6e56;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 3px;
+}
+
+.heroSubtitle {
+  font-size: 16px;
+  color: #5f5e5a;
+  max-width: 600px;
+  margin: 0 auto 2.5rem;
+  line-height: 1.75;
+}
+
+/* ── Hero stat pills ── */
+.heroStats {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.heroPill {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: #ffffff;
+  border: 1px solid #d4ede3;
+  border-radius: 999px;
+  padding: 7px 16px;
+  font-size: 13px;
+  box-shadow: 0 1px 6px rgba(15,110,86,0.07);
+}
+
+.heroPillIcon  { color: #0f6e56; display: flex; align-items: center; }
+.heroPillVal   { font-weight: 800; color: #1a2e26; }
+.heroPillLabel { color: #888780; }
+
+/* ════════════════════════════════════════════
+   SECTION WRAPPER
+════════════════════════════════════════════ */
+.section {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 4rem 2rem 0;
+}
+
+.sectionHead {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.sectionLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #0f6e56;
+  background: #e1f5ee;
+  border: 1px solid #9fe1cb;
+  padding: 4px 13px;
+  border-radius: 999px;
+  margin-bottom: 0.75rem;
+}
+
+.sectionTitle {
+  font-size: clamp(22px, 3vw, 34px);
+  font-weight: 800;
+  color: #1a2e26;
+  margin-bottom: 0.5rem;
+}
+
+.sectionSubtitle {
+  font-size: 14.5px;
+  color: #5f5e5a;
+  max-width: 520px;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+
+/* ════════════════════════════════════════════
+   COURSES GRID — 3 cards equal width
+════════════════════════════════════════════ */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.75rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem 4rem;
+}
+
+/* ════════════════════════════════════════════
+   SHARED CARD — ANIMATED MULTICOLOR BORDER
+════════════════════════════════════════════ */
+@keyframes rotateBorder {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.card {
+  position: relative;
+  background: #ffffff;
+  border-radius: 22px;
+  border: 1.5px solid #d4ede3;
+  padding: 2rem 1.75rem 1.75rem;
+  box-shadow: 0 2px 16px rgba(15,110,86,0.05);
+  transition: box-shadow 0.3s ease, transform 0.3s ease, border-color 0.3s;
+  overflow: hidden;
+  z-index: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 24px;
+  background: conic-gradient(
+    from 0deg,
+    #00c896, #3b82f6, #a855f7,
+    #f59e0b, #ef4444, #10b981, #00c896
+  );
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.card::after {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  background: #ffffff;
+  border-radius: 20px;
+  z-index: -1;
+}
+
+.card:hover {
+  border-color: transparent;
+  box-shadow: 0 12px 48px rgba(15,110,86,0.16);
+  transform: translateY(-6px);
+}
+
+.card:hover::before {
+  opacity: 1;
+  animation: rotateBorder 2.5s linear infinite;
+}
+
+/* ── Card top accent bar ── */
+.cardAccentBar {
+  height: 4px;
+  border-radius: 999px;
+  margin-bottom: 1.5rem;
+}
+
+.bar_emerald { background: linear-gradient(90deg, #059669, #34d399); }
+.bar_blue    { background: linear-gradient(90deg, #2563eb, #60a5fa); }
+.bar_purple  { background: linear-gradient(90deg, #7c3aed, #c084fc); }
+
+/* ── Card header ── */
+.cardHeader {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 1rem;
+}
+
+.cardIconWrap {
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 22px;
+}
+
+.icon_emerald { background: #d1fae5; color: #059669; }
+.icon_blue    { background: #dbeafe; color: #2563eb; }
+.icon_purple  { background: #ede9fe; color: #7c3aed; }
+
+.cardTitleBlock { flex: 1; }
+
+.cardTitle {
+  font-size: 17px;
+  font-weight: 800;
+  color: #1a2e26;
+  line-height: 1.25;
+  margin-bottom: 4px;
+}
+
+.cardBadgeRow {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.metaBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #f0faf6;
+  border: 1px solid #9fe1cb;
+  color: #0f6e56;
+}
+
+/* ── Description ── */
+.cardDesc {
+  font-size: 13.5px;
+  color: #5f5e5a;
+  line-height: 1.65;
+  margin-bottom: 1.25rem;
+}
+
+/* ── Points list as chips ── */
+.pointsList {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.pointChip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #2d3a33;
+  background: #f5fcf8;
+  border: 1px solid #d4ede3;
+  border-radius: 10px;
+  padding: 9px 12px;
+  transition: background 0.2s, border-color 0.2s, transform 0.15s;
+}
+
+.card:hover .pointChip {
+  background: #edfaf4;
+  border-color: #9fe1cb;
+}
+
+.pointIcon {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 14px;
+}
+
+.pointIcon_emerald { background: #d1fae5; color: #059669; }
+.pointIcon_blue    { background: #dbeafe; color: #2563eb; }
+.pointIcon_purple  { background: #ede9fe; color: #7c3aed; }
+
+/* ── Feature tags ── */
+.featureTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 1.5rem;
+}
+
+.featureTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #f0faf6;
+  border: 1px solid #b8e4d4;
+  color: #0f6e56;
+  transition: background 0.2s, color 0.2s;
+}
+
+.card:hover .featureTag {
+  background: #0f6e56;
+  color: #ffffff;
+  border-color: #0f6e56;
+}
+
+/* ── Enroll button ── */
+.enrollBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 13px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: filter 0.2s, transform 0.15s, box-shadow 0.2s;
+  margin-top: auto;
+}
+
+.enrollBtn:hover {
+  filter: brightness(1.08);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+}
+
+.btn_emerald { background: linear-gradient(135deg,#059669,#34d399); color:#fff; }
+.btn_blue    { background: linear-gradient(135deg,#2563eb,#60a5fa); color:#fff; }
+.btn_purple  { background: linear-gradient(135deg,#7c3aed,#c084fc); color:#fff; }
+
+/* ════════════════════════════════════════════
+   WHY CHOOSE US — bottom strip
+════════════════════════════════════════════ */
+.whySection {
+  background: linear-gradient(160deg, #e4f7f0 0%, #f0faf6 100%);
+  border-top: 1px solid #d4ede3;
+  padding: 4rem 2rem;
+  text-align: center;
+}
+
+.whyGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+  max-width: 1100px;
+  margin: 2rem auto 0;
+}
+
+.whyCard {
+  position: relative;
+  background: #ffffff;
+  border: 1.5px solid #d4ede3;
+  border-radius: 16px;
+  padding: 1.5rem 1.25rem;
+  box-shadow: 0 2px 10px rgba(15,110,86,0.05);
+  transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.whyCard::before {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 18px;
+  background: conic-gradient(
+    from 0deg,
+    #00c896, #3b82f6, #a855f7,
+    #f59e0b, #ef4444, #10b981, #00c896
+  );
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.whyCard::after {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  background: #ffffff;
+  border-radius: 14px;
+  z-index: -1;
+}
+
+.whyCard:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 36px rgba(15,110,86,0.14);
+  border-color: transparent;
+}
+
+.whyCard:hover::before {
+  opacity: 1;
+  animation: rotateBorder 2.5s linear infinite;
+}
+
+.whyIcon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #e1f5ee;
+  color: #0f6e56;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  margin: 0 auto 0.85rem;
+}
+
+.whyTitle {
+  font-size: 14px;
+  font-weight: 700;
+  color: #1a2e26;
+  margin-bottom: 5px;
+}
+
+.whyDesc {
+  font-size: 12.5px;
+  color: #888780;
+  line-height: 1.55;
+}
+
+/* ════════════════════════════════════════════
+   CTA
+════════════════════════════════════════════ */
+.ctaSection {
+  text-align: center;
+  padding: 4rem 2rem 5rem;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.ctaTitle {
+  font-size: clamp(22px, 3vw, 36px);
+  font-weight: 800;
+  color: #1a2e26;
+  margin-bottom: 0.85rem;
+}
+
+.ctaAccent { color: #0f6e56; }
+
+.ctaSubtitle {
+  font-size: 15px;
+  color: #5f5e5a;
+  line-height: 1.75;
+  margin-bottom: 2rem;
+}
+
+.ctaButtons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.btnPrimary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 28px;
+  background: #0f6e56;
+  color: #ffffff;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+}
+
+.btnPrimary:hover {
+  background: #085041;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(15,110,86,0.28);
+}
+
+.btnSecondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 28px;
+  background: #ffffff;
+  color: #0f6e56;
+  border: 1.5px solid #9fe1cb;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.2s, border-color 0.2s, transform 0.15s;
+}
+
+.btnSecondary:hover {
+  background: #e1f5ee;
+  border-color: #0f6e56;
+  transform: translateY(-2px);
+}
+
+/* ════════════════════════════════════════════
+   RESPONSIVE
+════════════════════════════════════════════ */
+@media (max-width: 1024px) {
+  .grid     { grid-template-columns: 1fr; max-width: 560px; }
+  .whyGrid  { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .hero       { padding: 3.5rem 1.25rem 3rem; }
+  .grid       { padding: 0 1.25rem 3rem; }
+  .whyGrid    { grid-template-columns: 1fr; }
+  .whySection { padding: 3rem 1.25rem; }
+  .ctaSection { padding: 3rem 1.25rem 4rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card:hover::before,
+  .whyCard:hover::before { animation: none; }
+  .card:hover,
+  .whyCard:hover { transform: none; }
+}

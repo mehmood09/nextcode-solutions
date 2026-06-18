@@ -1,0 +1,358 @@
+/* ============================================================
+   Footer.module.css — Alhamd Solutions
+   Theme: light mint/teal — matches portfolio site
+   ============================================================ */
+
+.footer {
+  background: #ffffff;
+  border-top: 1px solid #d4ede3;
+  font-family: 'Inter', sans-serif;
+  color: #1a2e26;
+  margin-top: 0;
+}
+
+/* ════════════════════════════════════════════
+   TOP CTA STRIP
+════════════════════════════════════════════ */
+.ctaStrip {
+  background: linear-gradient(135deg, #0f6e56 0%, #1d9e75 100%);
+  padding: 2rem;
+}
+
+.ctaStripInner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+.ctaStripEyebrow {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(255,255,255,0.75);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  margin-bottom: 4px;
+}
+
+.ctaStripTitle {
+  font-size: clamp(16px, 2.5vw, 22px);
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0;
+}
+
+.ctaStripButtons {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.ctaBtnPrimary {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 22px;
+  background: #ffffff;
+  color: #0f6e56;
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.18s, transform 0.15s;
+}
+
+.ctaBtnPrimary:hover {
+  background: #e1f5ee;
+  transform: translateY(-1px);
+}
+
+.ctaBtnWhatsapp {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 22px;
+  background: rgba(255,255,255,0.15);
+  color: #ffffff;
+  border: 1.5px solid rgba(255,255,255,0.4);
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.18s, transform 0.15s;
+}
+
+.ctaBtnWhatsapp:hover {
+  background: rgba(255,255,255,0.25);
+  transform: translateY(-1px);
+}
+
+/* ════════════════════════════════════════════
+   MAIN GRID — 4 columns
+════════════════════════════════════════════ */
+.mainGrid {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 3.5rem 2rem 2.5rem;
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr 1fr;
+  gap: 3rem;
+}
+
+@media (max-width: 1024px) {
+  .mainGrid { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+}
+
+@media (max-width: 600px) {
+  .mainGrid { grid-template-columns: 1fr; gap: 2rem; padding: 2.5rem 1.5rem 2rem; }
+}
+
+/* ── Brand column ── */
+.brandCol { display: flex; flex-direction: column; gap: 1rem; }
+
+.brandName {
+  font-size: 20px;
+  font-weight: 800;
+  color: #0f6e56;
+  letter-spacing: -0.02em;
+}
+
+.brandTagline {
+  font-size: 13.5px;
+  color: #5f5e5a;
+  line-height: 1.7;
+}
+
+/* Stats strip */
+.statRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #f0faf6;
+  border: 1px solid #d4ede3;
+  border-radius: 12px;
+  padding: 12px 16px;
+  width: fit-content;
+}
+
+.statItem { display: flex; flex-direction: column; align-items: center; }
+
+.statVal {
+  font-size: 18px;
+  font-weight: 800;
+  color: #0f6e56;
+  line-height: 1;
+}
+
+.statLabel {
+  font-size: 10px;
+  color: #888780;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-top: 2px;
+}
+
+.statDivider {
+  width: 1px;
+  height: 28px;
+  background: #d4ede3;
+}
+
+/* Social buttons */
+.socialRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.socialBtn {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f0faf6;
+  border: 1px solid #d4ede3;
+  color: #5f5e5a;
+  text-decoration: none;
+  transition: background 0.18s, color 0.18s, transform 0.15s, border-color 0.18s;
+}
+
+.socialBtn:hover { transform: translateY(-2px); }
+
+.socialFacebook:hover  { background: #1877f2; color: #fff; border-color: #1877f2; }
+.socialTwitter:hover   { background: #1da1f2; color: #fff; border-color: #1da1f2; }
+.socialInstagram:hover { background: #e1306c; color: #fff; border-color: #e1306c; }
+.socialLinkedin:hover  { background: #0a66c2; color: #fff; border-color: #0a66c2; }
+.socialGithub:hover    { background: #24292e; color: #fff; border-color: #24292e; }
+.socialYoutube:hover   { background: #ff0000; color: #fff; border-color: #ff0000; }
+
+/* ── Generic column ── */
+.col { display: flex; flex-direction: column; }
+
+.colTitle {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: #1a2e26;
+  margin-bottom: 1rem;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #e1f5ee;
+}
+
+/* ── Link list ── */
+.linkList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.footerLink {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 8px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  color: #5f5e5a;
+  text-decoration: none;
+  transition: background 0.15s, color 0.15s, padding-left 0.15s;
+}
+
+.footerLink:hover {
+  background: #f0faf6;
+  color: #0f6e56;
+  padding-left: 12px;
+}
+
+.footerLinkIcon {
+  display: flex;
+  align-items: center;
+  color: #9fe1cb;
+  flex-shrink: 0;
+}
+
+.footerLink:hover .footerLinkIcon { color: #0f6e56; }
+
+.footerLinkArrow {
+  margin-left: auto;
+  color: #d4ede3;
+  opacity: 0;
+  transition: opacity 0.15s, color 0.15s;
+}
+
+.footerLink:hover .footerLinkArrow {
+  opacity: 1;
+  color: #0f6e56;
+}
+
+/* ── Contact list ── */
+.contactList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.contactItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 13.5px;
+  color: #5f5e5a;
+  line-height: 1.5;
+}
+
+.contactIcon {
+  color: #0f6e56;
+  display: flex;
+  align-items: center;
+  margin-top: 1px;
+  flex-shrink: 0;
+}
+
+.contactLink {
+  color: #5f5e5a;
+  text-decoration: none;
+  transition: color 0.15s;
+}
+
+.contactLink:hover { color: #0f6e56; text-decoration: underline; }
+
+.contactText { color: #5f5e5a; }
+
+/* Doctor Dairy project badge */
+.projectBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 1.25rem;
+  background: #e1f5ee;
+  border: 1px solid #9fe1cb;
+  border-radius: 8px;
+  padding: 7px 11px;
+  font-size: 12px;
+  color: #0f6e56;
+  font-weight: 500;
+}
+
+.projectLink {
+  color: #0f6e56;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.projectLink:hover { text-decoration: underline; }
+
+/* ════════════════════════════════════════════
+   BOTTOM BAR
+════════════════════════════════════════════ */
+.bottomBar {
+  border-top: 1px solid #d4ede3;
+  background: #f7fcf9;
+  max-width: 100%;
+  padding: 1.1rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.copyright {
+  font-size: 12.5px;
+  color: #888780;
+  margin: 0;
+}
+
+.madeBy {
+  font-size: 12.5px;
+  color: #888780;
+  margin: 0;
+}
+
+.devLink {
+  color: #0f6e56;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.devLink:hover { text-decoration: underline; }
+
+@media (max-width: 600px) {
+  .ctaStripInner { flex-direction: column; align-items: flex-start; }
+  .bottomBar { flex-direction: column; align-items: flex-start; text-align: left; padding: 1rem 1.5rem; }
+}
