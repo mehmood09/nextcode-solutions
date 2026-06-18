@@ -144,7 +144,7 @@ export default function TrainingPage() {
       {/* ══════ COURSES GRID ══════ */}
       <div className={styles.grid}>
         {courses.map((course) => {
-          const a = accentMap[course.accent];
+          const a = accentMap[course.accent as keyof typeof accentMap];
           return (
             <div key={course.title} className={styles.card}>
 
